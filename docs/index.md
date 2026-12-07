@@ -25,12 +25,12 @@ thirteen, and a bug report for one of them.
 |---|---|
 | Track | Digital |
 | Prerequisites | [IC101](https://uoftasic.com/ic101/), then [DD101](https://uoftasic.com/dd101/), [DD102](https://uoftasic.com/dd102/) and [DD103](https://uoftasic.com/dd103/), in that order |
-| Tools | cocotb 2.0.1, Icarus Verilog 14.0, Verilator 5.050, Surfer and GTKWave, all in the workbench image `hpretl/iic-osic-tools:2026.08` |
+| Tools | cocotb 2.1.0, Icarus Verilog 14.0, Verilator 5.054, Surfer and GTKWave, all in the workbench image `hpretl/iic-osic-tools:2026.11` |
 | Machine | The workbench you already have. This course needs no PDK, no LibreLane and no synthesis. Most runs take under ten seconds; the longest, Lab 06's `make check-all`, takes about four and a half minutes. |
 | Total time | About 19 hours, self-paced. The Course path rows below add up to 18 h 55 min. |
 
 Check your cocotb version before you search the web for help: `cocotb-config --version` should
-print `2.0.1`. Most cocotb tutorials online were written for 1.x, and some of the things they
+print `2.1.0`. Most cocotb tutorials online were written for 1.x, and some of the things they
 use are errors in 2.x, among them `cocotb.fork` (use `cocotb.start_soon`),
 `@cocotb.coroutine` (use a plain `async def`) and `dut.sig <= 1` (use `dut.sig.value = 1`).
 Most of the rest, such as `units=`, `MODULE=` and `.value.integer`, still runs and only prints a

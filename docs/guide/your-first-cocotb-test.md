@@ -104,10 +104,10 @@ anything.
 ## What it prints
 
 ```
-     0.00ns INFO     cocotb                             Running on Icarus Verilog version 14.0 (devel)
-     0.00ns INFO     cocotb                             Seeding Python random module with 1787717251
-     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /usr/local/lib/python3.12/dist-packages/cocotb
-     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796679861
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /usr/local/lib/python3.12/dist-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
      0.00ns INFO     cocotb.regression                  running test_01_hello.counts_up (1/1)
                                                             Reset the counter, let it count once, and check that it did.
     21.00ns INFO     cocotb.counter                     q = 1 after one enabled clock. That is the whole test.
@@ -125,7 +125,7 @@ The left column is simulated time in nanoseconds, not wall-clock time. The test 
 simulation, and at the 21,998 simulated nanoseconds per real second in the last column, that was
 about a millisecond of your time.
 
-`Seeding Python random module with 1787717251` is cocotb reseeding Python's global `random` at
+`Seeding Python random module with 1796679861` is cocotb reseeding Python's global `random` at
 the start of every run. When a random test fails, that number lets you get exactly the same run
 back: set `COCOTB_RANDOM_SEED` to it and run again.
 
@@ -162,7 +162,7 @@ Three of those lines each come with a failure you will run into:
   Without this flag, `logic`, `always_ff` and `always_comb` are syntax errors, and Icarus reports
   them on lines of perfectly good SystemVerilog.
 - `COCOTB_TEST_MODULES` used to be called `MODULE`, and `COCOTB_TOPLEVEL` used to be
-  `TOPLEVEL`. Both old names still work in 2.0.1, but they print a warning. The page on
+  `TOPLEVEL`. Both old names still work in 2.1.0, but they print a warning. The page on
   [cocotb 2.x and older tutorials](../guide/cocotb-2x-vs-every-tutorial.md) covers the renames.
 
 ## Two commands that run nothing
@@ -184,12 +184,12 @@ python3 -m pytest test_01_hello.py
 
 ```
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
 rootdir: /work/labs/cocotb-intro
-plugins: anyio-4.13.0
+plugins: anyio-4.16.0, platformdirs-4.14.8, lambdalib-0.13.3
 collected 0 items
 
-============================ no tests ran in 0.03s =============================
+============================ no tests ran in 0.04s =============================
 ```
 
 This exits 5. `collected 0 items` means pytest looked for functions named `test_*` and found
@@ -216,15 +216,14 @@ You'll try this yourself in [cocotb on a counter, Part 1](../labs/cocotb-intro-o
 where it prints this:
 
 ```
-    20.00ns WARNING  cocotb.Test counts_up.counts_up    after one enabled clock q is 00000000, expected 1
-                                                        assert LogicArray('00000000', Range(7, 'downto', 0)) == 1
-                                                         +  where LogicArray('00000000', Range(7, 'downto', 0)) = LogicArrayObject(counter.q).value
-                                                         +    where LogicArrayObject(counter.q) = HierarchyObject(counter).q
+    20.00ns WARNING  cocotb.regression                  test_norace.counts_up failed
                                                         Traceback (most recent call last):
-                                                          File "/work/labs/cocotb-intro/test_norace.py", line 58, in counts_up
+                                                          File "/work/labs/cocotb-intro/test_norace.py", line 63, in counts_up
                                                             assert dut.q.value == 1, f"after one enabled clock q is {dut.q.value}, expected 1"
                                                         AssertionError: after one enabled clock q is 00000000, expected 1
-    20.00ns WARNING  cocotb.regression                  test_norace.counts_up failed
+                                                        assert LogicArray('00000000', Range(7, 'downto', 0)) == 1
+                                                         +  where LogicArray('00000000', Range(7, 'downto', 0)) = PackedObject(counter.q).value
+                                                         +    where PackedObject(counter.q) = HierarchyObject(counter with definition counter (at /work/labs/cocotb-intro/rtl/counter.sv)).q
 ```
 
 The test doesn't hang or crash. It reads a value that is off by exactly one clock.

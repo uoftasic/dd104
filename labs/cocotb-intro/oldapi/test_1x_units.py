@@ -6,7 +6,7 @@ Every cocotb tutorial written before 2025 spells the time-unit argument
 
     IT STILL WORKS.
 
-cocotb 2.0.1 accepts `units=`, does the right thing, and prints a
+cocotb 2.1.0 accepts `units=`, does the right thing, and prints a
 DeprecationWarning that scrolls past in a wall of INFO lines.  This test
 PASSES.  Run it and read the warnings -- they are the whole point.
 

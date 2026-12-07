@@ -10,10 +10,10 @@
 #   make nothing    a green run that tested nothing
 #   make clean
 #
-# Runs in hpretl/iic-osic-tools:2026.08 with no environment setup:
+# Runs in hpretl/iic-osic-tools:2026.11 with no environment setup:
 #
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
-#     hpretl/iic-osic-tools:2026.08 --skip bash -c 'cd /work/labs/cocotb-intro && make'
+#     hpretl/iic-osic-tools:2026.11 --skip bash -c 'cd /work/labs/cocotb-intro && make'
 
 HERE   := $(abspath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 SIM    ?= icarus
@@ -103,7 +103,7 @@ waves:
 ## oldapi — four cocotb 1.x forms, each in a complete file under oldapi/
 oldapi:
 	@echo ""; echo "$(RULE)"
-	@echo " make oldapi   what cocotb 1.x code does under cocotb 2.0.1"
+	@echo " make oldapi   what cocotb 1.x code does under cocotb 2.1.0"
 	@echo "$(RULE)"
 	@mkdir -p $(HERE)/build
 	@for t in test_1x_units test_1x_fork test_1x_assign test_1x_imports; do \

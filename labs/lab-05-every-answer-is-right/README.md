@@ -15,7 +15,7 @@ make probe       # the same run, with the simulator's output shown
 make verdict
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`: cocotb 2.0.1, Icarus Verilog
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`: cocotb 2.1.0, Icarus Verilog
 14.0) with no environment setup. The Makefile includes `../common/lab.mk`, so you need the whole
 repository, not just this folder.
 

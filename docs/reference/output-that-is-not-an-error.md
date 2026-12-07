@@ -210,7 +210,7 @@ the test passed. These are the warnings you'll actually see:
                Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
 ```
 
-All three old spellings still work: cocotb 2.0.1 accepts `units=`, `MODULE=` and `.integer`, does
+All three old spellings still work: cocotb 2.1.0 accepts `units=`, `MODULE=` and `.integer`, does
 the right thing with each, and prints a warning. The test runs and passes, and the only cost is a
 noisier log.
 
@@ -230,10 +230,9 @@ Some other lines look like problems but aren't:
 
 | Line | What it is |
 |---|---|
-| `-.--ns INFO gpi ... VPI registered` | cocotb attaching to the simulator. `-.--ns` means the line was printed before simulation time started |
+| `-.--ns INFO gpi ... GPI: VPI support registered` | cocotb attaching to the simulator. `-.--ns` means the line was printed before simulation time started |
 | `Seeding Python random module with 1787752037` | The seed for this run, so you can reproduce it |
-| `- :0: Verilog $finish` | Verilator's normal end-of-simulation line |
-| `sys:1: RuntimeWarning: coroutine '_do_writes' was never awaited` | Python cleaning up cocotb's writer task at shutdown |
+| `- (null):0: Verilog $finish` | Verilator's normal end-of-simulation line |
 
 ---
 
@@ -258,7 +257,7 @@ prints the paragraph above so that you can tell a failed verdict from a broken M
 > machinery worked, whatever the verdict says.
 
 The same applies to a cocotb test that fails: the results table still prints, `FAIL` is non-zero,
-and `make` reports `Error 2` from `Makefile.icarus`. That's just the test failing, which is what you
+and `make` reports `Error 1` from `Makefile.icarus`. That's just the test failing, which is what you
 asked it to do when it finds a problem.
 
 ---
@@ -293,8 +292,8 @@ make sim TB=test_example COCOTB_TESTCASE=chekcing
 0.00ns WARNING  cocotb.regression   No tests left after filtering with: chekcing$
 ```
 
-The exit code is 0, there's no results table, and `build/results.xml` contains six `<skipped/>`
-entries. The simulator started and cocotb attached, but the name you gave matches no test, so every
+The exit code is 0, there's no results table, and `build/results.xml` lists no tests at all, not
+even as skipped. The simulator started and cocotb attached, but the name you gave matches no test, so every
 test was filtered out.
 
 > Rule for all three: a run that tested something prints a results table ending in

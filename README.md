@@ -11,8 +11,8 @@ works".
 
 ## Quick start
 
-Everything runs inside the team workbench image `hpretl/iic-osic-tools:2026.08` (cocotb 2.0.1,
-Icarus Verilog 14.0, Verilator 5.050). Every lab package runs with `make` alone, in a bare
+Everything runs inside the team workbench image `hpretl/iic-osic-tools:2026.11` (cocotb 2.1.0,
+Icarus Verilog 14.0, Verilator 5.054). Every lab package runs with `make` alone, in a bare
 container, with no environment setup, and every one prints a verdict.
 
 Students set up through the shared `workspace` and the noVNC desktop from
@@ -32,7 +32,7 @@ Without the desktop, from a clone of this repo:
 git clone https://github.com/uoftasic/dd104.git
 cd dd104
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
-  hpretl/iic-osic-tools:2026.08 --skip bash -c \
+  hpretl/iic-osic-tools:2026.11 --skip bash -c \
   'cd /work/labs/lab-01-the-adder-you-already-trust && make'
 ```
 

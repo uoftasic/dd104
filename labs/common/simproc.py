@@ -23,7 +23,7 @@ write, and it is deliberately longer on comments than on code.
 ────────────────────────────────────────────────────────────────────────────
 COCOTB 2.x — READ THIS BEFORE YOU SEARCH THE INTERNET
 ────────────────────────────────────────────────────────────────────────────
-The workbench has **cocotb 2.0.1**.  Almost every cocotb tutorial you will
+The workbench has **cocotb 2.1.0**.  Almost every cocotb tutorial you will
 find online was written for 1.x.  Some 1.x code still runs here and some of it
 stops dead, and the split is not where you would guess — so here is what each
 one actually does in this image, measured, not remembered.

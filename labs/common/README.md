@@ -16,8 +16,8 @@ cd labs/common
 make            # the example testbench on the good core, then on a broken one
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`: cocotb 2.0.1, Icarus Verilog
-14.0, Verilator 5.050) and needs no environment setup and no arguments.
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`: cocotb 2.1.0, Icarus Verilog
+14.0, Verilator 5.054) and needs no environment setup and no arguments.
 
 ## Targets
 

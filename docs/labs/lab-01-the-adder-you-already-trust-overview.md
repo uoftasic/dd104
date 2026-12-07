@@ -58,10 +58,10 @@ If you haven't set up the workbench yet, do
    You should see:
 
    ```
-   Icarus Verilog version 14.0 (devel) (s20260301-391-g64f13540-dirty)
-   Verilator 5.050 2026-07-01 rev v5.050
-   2.0.1
-   surfer 0.6.0 (git: v0.6.0)
+   Icarus Verilog version 14.0 (devel) (s20260301-1280-g587c0339-dirty)
+   Verilator 5.054 2026-11-01 rev v5.054
+   2.1.0
+   surfer 0.7.0 (git: v0.7.0)
    ```
 
    Two `Unable to get version from ...` lines after the Icarus line are harmless; they appear
@@ -79,7 +79,7 @@ If you haven't set up the workbench yet, do
 
 For anything else, see IC101's [Troubleshooting](https://uoftasic.com/ic101/reference/troubleshooting.html) page.
 
-Check: `cocotb-config --version` prints `2.0.1` and you are in `/foss/designs/modules/dd104`.
+Check: `cocotb-config --version` prints `2.1.0` and you are in `/foss/designs/modules/dd104`.
 
 ## Part 2: Run the shipped testbench
 

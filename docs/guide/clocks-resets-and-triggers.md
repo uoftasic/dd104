@@ -7,7 +7,7 @@ A cocotb test is always in one of two states: it is either running your Python o
 the simulator, and simulated time moves only while it is waiting. Every bug on this page comes
 from being wrong about which of the two your test is doing at a given moment.
 
-All the output below was measured on `hpretl/iic-osic-tools:2026.08` (cocotb 2.0.1, Icarus
+All the output below was measured on `hpretl/iic-osic-tools:2026.11` (cocotb 2.1.0, Icarus
 Verilog 14.0) by [`labs/cocotb-intro/test_02_triggers.py`](https://github.com/uoftasic/dd104/blob/main/labs/cocotb-intro/test_02_triggers.py).
 It has six tests, which between them simulate 1832.51 ns and take well under a second of real
 time. You'll run it in

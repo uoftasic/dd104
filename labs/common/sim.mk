@@ -16,7 +16,7 @@
 # ── the cocotb 2.x variable names ──────────────────────────────────────────
 # COCOTB_TEST_MODULES  is what 2.x calls the module holding your @cocotb.test()
 #                      functions.  In 1.x it was MODULE.  MEASURED on cocotb
-#                      2.0.1: MODULE still works through cocotb's own makefiles
+#                      2.1.0: MODULE still works through cocotb's own makefiles
 #                      -- they map it and print
 #                        "Using MODULE is deprecated, please use
 #                         COCOTB_TEST_MODULES instead."
@@ -28,8 +28,8 @@
 #                      COCOTB_TESTCASE with a typo in it:
 #                        WARNING cocotb.regression  No tests left after
 #                                                   filtering with: chekcing$
-#                      -- no results table, exit 0, six <skipped/> in the XML.
-# COCOTB_TOPLEVEL      is 2.x for TOPLEVEL.  Both still work in 2.0.1; the new
+#                      -- no results table, exit 0, and no <testcase> in the XML.
+# COCOTB_TOPLEVEL      is 2.x for TOPLEVEL.  Both still work in 2.1.0; the new
 #                      names are used here because they are the ones that will
 #                      still be right next year.
 

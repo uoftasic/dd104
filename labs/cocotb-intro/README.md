@@ -12,7 +12,7 @@ cd labs/cocotb-intro
 make
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`: cocotb 2.0.1, Icarus Verilog
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`: cocotb 2.1.0, Icarus Verilog
 14.0) without any environment setup. `make` runs four testbenches, nineteen tests in all, and
 prints a verdict. That takes 8–14 s of wall clock, of which only 0.3 s is simulation.
 
@@ -26,7 +26,7 @@ prints a verdict. That takes 8–14 s of wall clock, of which only 0.3 s is simu
 | `make sim` | `test_03_checking.py` on the good counter; must PASS |
 | `make broken` | the same file on the broken counter; must FAIL |
 | `make waves` | `test_04_waves.py`, writing `counter.fst` and `counter.vcd` |
-| `make oldapi` | four cocotb 1.x forms, and what each does under 2.0.1 |
+| `make oldapi` | four cocotb 1.x forms, and what each does under 2.1.0 |
 | `make nothing` | a green run that tested nothing |
 | `make clean` | remove `build/`, the waveform files and caches |
 

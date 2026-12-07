@@ -5,7 +5,7 @@ One test against rtl/counter.sv.  Run it:
 
     make hello
 
-Everything here is cocotb 2.0.1 syntax.  If a tutorial you found says `units=`
+Everything here is cocotb 2.1.0 syntax.  If a tutorial you found says `units=`
 or `cocotb.fork`, it was written for cocotb 1.x.  Some of it still runs here
 (with a warning), some of it does not run at all — `make oldapi` shows you
 exactly which, and the guide page "cocotb 2.x vs every tutorial you will find"

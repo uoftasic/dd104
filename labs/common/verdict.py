@@ -212,15 +212,32 @@ class Result:
 
 # ── reading the file ────────────────────────────────────────────────────────
 
+def _sim_time_ns(case):
+    """The simulated time one test consumed, in ns. cocotb 2.0.1 writes it as
+    the attribute sim_time_ns; cocotb 2.1 writes it as the property
+    sim_time_duration, in the unit that the property sim_time_unit names."""
+    value = case.get("sim_time_ns")
+    if value is None:
+        props = {p.get("name"): p.get("value") for p in case.iter("property")}
+        value = props.get("sim_time_duration")
+        unit = props.get("sim_time_unit", "ns")
+        scale = {"fs": 1e-6, "ps": 1e-3, "ns": 1.0, "us": 1e3, "ms": 1e6, "sec": 1e9, "s": 1e9}
+        try:
+            return float(value) * scale.get(unit, 1.0)
+        except (TypeError, ValueError):
+            return 0.0
+    try:
+        return float(value)
+    except ValueError:
+        return 0.0
+
+
 def read_results(path, seconds=0.0, log="", launched=True):
     """Parse a cocotb results.xml into a Result."""
     outcomes = []
     for case in ET.parse(path).getroot().iter("testcase"):
         name = case.get("name") or "(unnamed)"
-        try:
-            sim_ns = float(case.get("sim_time_ns") or 0.0)
-        except ValueError:
-            sim_ns = 0.0
+        sim_ns = _sim_time_ns(case)
 
         if case.find("skipped") is not None:
             outcomes.append(Outcome(name, "skipped", sim_time_ns=sim_ns))
@@ -286,12 +303,14 @@ def no_tests_ran_verdict(result):
     if result.tests == 0:
         print(" VERDICT: FAIL -- the run produced zero tests.")
         print("   cocotb found no @cocotb.test() to run. Check that TB= names")
-        print("   the module (test_mine), not the file (test_mine.py).")
+        print("   the module (test_mine), not the file (test_mine.py), and that")
+        print("   a COCOTB_TESTCASE or COCOTB_TEST_FILTER you set has no typo:")
+        print("   cocotb 2.1 filters every test out and writes no test at all.")
     else:
         print(f" VERDICT: FAIL -- all {result.tests} tests were skipped.")
         print("   Nothing ran, so nothing was checked. A COCOTB_TESTCASE with a")
-        print("   typo in it does this: cocotb filters every test out, writes")
-        print("   <skipped/> for all of them, and exits 0.")
+        print("   typo in it does this on cocotb 2.0.1: cocotb filters every test")
+        print("   out, writes <skipped/> for all of them, and exits 0.")
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -318,3 +337,9 @@ def no_tests_ran_verdict(result):
 #
 # `sim_time_ns` is on the <testcase> element and is the simulated time that
 # test consumed. Lab 01 uses it to count vectors: one vector is 1 ns there.
+# cocotb 2.1 moved it into the test's <properties>, as
+#
+#   <property name="sim_time_unit" value="ns" />
+#   <property name="sim_time_duration" value="512.0" />
+#
+# and _sim_time_ns() reads either form.

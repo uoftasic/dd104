@@ -96,7 +96,11 @@ assert tc == 0, (
 `make broken` prints it:
 
 ```
-   404.00ns WARNING  ..able.terminal_count_needs_enable q is 0xFF and en is 0, so the count is NOT about to wrap, but tc is 1.
+   404.00ns WARNING  cocotb.regression                  test_03_checking.terminal_count_needs_enable failed
+                                                        Traceback (most recent call last):
+                                                          File "/work/labs/cocotb-intro/test_03_checking.py", line 167, in terminal_count_needs_enable
+                                                            assert tc == 0, (
+                                                        AssertionError: q is 0xFF and en is 0, so the count is NOT about to wrap, but tc is 1.
                                                             tc should be `en & (q == 8'hFF)`. A tc of 1 here means the `en &`
                                                             is missing and tc is really just `q == 8'hFF`.
                                                             Everything about the COUNT is still correct -- only the flag is wrong,
