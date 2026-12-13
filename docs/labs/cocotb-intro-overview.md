@@ -144,7 +144,7 @@ Check: six tests pass in 1832.51 ns, and you can say why ten edges from t = 0 to
 
 ## Part 3: The 1.x traps {#part-3-the-1x-traps}
 
-Which cocotb 1.x forms still run on cocotb 2.0.1, and which fail?
+Which cocotb 1.x forms still run on cocotb 2.1.0, and which fail?
 
 1. Before you run them, write down which of the four files in `oldapi/` you expect to pass. The
    file names say which 1.x form each one uses. Then run them:
@@ -187,7 +187,7 @@ Which cocotb 1.x forms still run on cocotb 2.0.1, and which fail?
    grep -c "<skipped" build/nothing.xml
    ```
 
-   You should see `6`: six tests, all skipped.
+   You should see `0`. cocotb recorded no tests at all, not even as skipped.
 
 5. Ask the installed cocotb which keywords `@cocotb.test()` takes:
 
@@ -195,7 +195,7 @@ Which cocotb 1.x forms still run on cocotb 2.0.1, and which fail?
    python3 -c "import cocotb, inspect; print(inspect.signature(cocotb.test))"
    ```
 
-   You should see one long line starting `(obj: Union[Callable[..., Coroutine[...` and listing
+   You should see one long line starting `(obj: 'TestFuncType | TestGenerator | None' = None` and listing
    `timeout_time`, `timeout_unit`, `expect_fail`, `expect_error`, `skip`, `stage` and `name`.
 
 Check: you can say which of the four 1.x forms passed, and why `make nothing` exits 0.
@@ -266,10 +266,14 @@ break yourself?
    first comparison:
 
    ```
-   31.00ns WARNING  .. load_then_count.load_then_count counting from 0x30: expected 0x31, got 0x32 -- a difference of +1
+   31.00ns WARNING  cocotb.regression                  test_03_checking.load_then_count failed
+   ...
+                                                       AssertionError: counting from 0x30: expected 0x31, got 0x32 -- a difference of +1
+                                                           q=0x32 tc=0 en=1 load=0 rst_n=1 at t=31 ns
+                                                       assert 50 == 49
    ```
 
-   The `assert 50 == 49` line under it is pytest's assertion rewriting showing the same numbers in
+   The `assert 50 == 49` line under the message is pytest's assertion rewriting showing the same numbers in
    decimal. `the_wrap_is_where_the_bugs_live` shows the whole trajectory,
    `[(255, 1), (1, 0), (3, 0), (5, 0), (7, 0)]`, which is the counter stepping by two.
 
@@ -361,7 +365,7 @@ one.
 |---|---|---|
 | `make hello` | `TESTS=1 PASS=1`, `21.00` ns | exact |
 | `make triggers` | `TESTS=6 PASS=6`, `1832.51` ns | exact |
-| `make nothing` | no results table, exit 0, six `<skipped` in `build/nothing.xml` | exact |
+| `make nothing` | no results table, exit 0, no `<skipped` in `build/nothing.xml` | exact |
 | `make`, verdict | `PASSED on rtl/counter.sv`, `FAILED on rtl/counter_broken.sv` | exact |
 | `make` wall clock | 8–14 s | ballpark |
 | `make sim` with `q + 8'd2` | `TESTS=6 PASS=3 FAIL=3` | exact |

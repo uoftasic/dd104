@@ -29,21 +29,21 @@ and read what it tells you.
 
 ## Versions
 
-The course is pinned to `hpretl/iic-osic-tools:2026.08`. These are the versions it ships:
+The course is pinned to `hpretl/iic-osic-tools:2026.11`. These are the versions it ships:
 
 | Tool | Version |
 |---|---|
 | Icarus Verilog | `14.0 (devel)` |
-| Verilator | `5.050` |
-| cocotb | `2.0.1` |
-| Surfer | `0.6.0` |
+| Verilator | `5.054` |
+| cocotb | `2.1.0` |
+| Surfer | `0.7.0` |
 
 Of these, the cocotb version matters most, because cocotb 2.0 renamed things that appear in the
 first few lines of every 1.x example, and most of what a search engine finds for you was written
 for 1.x. Fortunately, the list of differences that actually break a run is shorter than you
 might expect:
 
-- Most 1.x forms still run on 2.0.1 and only print a `DeprecationWarning`: `units=` instead of
+- Most 1.x forms still run on 2.1.0 and only print a `DeprecationWarning`: `units=` instead of
   `unit=`, `MODULE=` in a Makefile, and `sig.value.integer`. You should still write the new
   spellings, but if your run is red, these aren't the reason.
 - Some 1.x forms are hard errors, among them `cocotb.fork` (use `cocotb.start_soon`),

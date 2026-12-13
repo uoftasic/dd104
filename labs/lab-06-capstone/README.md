@@ -16,7 +16,7 @@ make verdict
 make check-all     # the deliverable: your suite against all thirteen
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`: cocotb 2.0.1, Icarus Verilog
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`: cocotb 2.1.0, Icarus Verilog
 14.0) and needs no environment setup. The Makefile includes `../common/lab.mk`, so you need the whole
 repository. `make check-all` takes about 4 min 35 s on the reference suite (fourteen full builds
 and simulations).

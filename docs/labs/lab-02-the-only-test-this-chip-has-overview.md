@@ -323,11 +323,13 @@ You stay in `labs/common` for this part.
    ```bash
    make clean && make sim TB=test_example SIM=icarus    >/dev/null 2>&1 && cp build/results.xml /tmp/ic.xml
    make clean && make sim TB=test_example SIM=verilator >/dev/null 2>&1 && cp build/results.xml /tmp/vl.xml
-   diff <(grep -o 'sim_time_ns="[^"]*"' /tmp/ic.xml) \
-        <(grep -o 'sim_time_ns="[^"]*"' /tmp/vl.xml) && echo "identical -- every test, both simulators"
+   grep -o 'name="sim_time_duration" value="[^"]*"' /tmp/ic.xml
+   diff <(grep -o 'name="sim_time_duration" value="[^"]*"' /tmp/ic.xml) \
+        <(grep -o 'name="sim_time_duration" value="[^"]*"' /tmp/vl.xml) && echo "identical -- every test, both simulators"
    ```
 
-   You should see no diff output, then `identical -- every test, both simulators`.
+   You should see Icarus's six values, starting `name="sim_time_duration" value="13680.0"`, then
+   no diff output, then `identical -- every test, both simulators`.
 
 4. Go back to the lab directory:
 

@@ -38,7 +38,7 @@ For each variant `run_verification.py` asks:
 cd labs/simproc
 docker run --rm --user "$(id -u):$(id -g)" \
   -v "$PWD:/work" -v /tmp/simproc-verify:/scratch -w /work \
-  hpretl/iic-osic-tools:2026.08 --skip bash -c \
+  hpretl/iic-osic-tools:2026.11 --skip bash -c \
   'python3 /work/verify/run_verification.py --work /scratch'
 ```
 

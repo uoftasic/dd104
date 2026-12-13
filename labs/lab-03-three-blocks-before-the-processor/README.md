@@ -12,7 +12,7 @@ cd labs/lab-03-three-blocks-before-the-processor
 make
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`, which has cocotb 2.0.1 and
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`, which has cocotb 2.1.0 and
 Icarus Verilog 14.0) and needs no environment setup. It does use `../common/sim.mk` and the RTL in
 `../common/rtl/`, so you need the whole repository, not just this directory.
 

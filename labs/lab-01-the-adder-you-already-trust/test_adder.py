@@ -10,13 +10,13 @@ This file ships working.  `make sim` is green before you touch anything, and
 ────────────────────────────────────────────────────────────────────────────
 cocotb 2.x, and why the internet will lie to you about it
 ────────────────────────────────────────────────────────────────────────────
-The workbench has cocotb 2.0.1.  Almost every cocotb tutorial you will find is
+The workbench has cocotb 2.1.0.  Almost every cocotb tutorial you will find is
 written for 1.x, and two of the renames bite immediately:
 
     Timer(1, unit="ns")          2.x.   1.x said units=  (plural)
     COCOTB_TEST_MODULES=...      2.x.   1.x said MODULE=
 
-MEASURED on the 2.0.1 in the workbench: BOTH of these still work through
+MEASURED on the 2.1.0 in the workbench: BOTH of these still work through
 cocotb's own makefiles.  Each prints one deprecation line and then runs the
 test normally --
 

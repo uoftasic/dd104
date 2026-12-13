@@ -11,7 +11,7 @@ cd labs/lab-01-the-adder-you-already-trust
 make
 ```
 
-It runs in the workbench container (`hpretl/iic-osic-tools:2026.08`, with cocotb 2.0.1 and
+It runs in the workbench container (`hpretl/iic-osic-tools:2026.11`, with cocotb 2.1.0 and
 Icarus Verilog 14.0) and needs no environment setup. It takes about 5 seconds, and on the shipped
 testbench it ends on `VERDICT: FAIL` followed by `make: *** [Makefile:49: check] Error 1`. You
 should expect both lines, because `make check` exits non-zero on purpose when the verdict fails.

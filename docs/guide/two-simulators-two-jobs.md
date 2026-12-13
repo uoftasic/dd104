@@ -206,17 +206,17 @@ is a finding", and you'll look at that finding in Lab 02.
 
 ## Identical simulated time
 
-cocotb writes a JUnit XML file with one `sim_time_ns` value per test. If you run both simulators,
-extract those values and diff them, you'll find no difference at all. These are the six values for
+cocotb writes a JUnit XML file with one `sim_time_duration` property per test, the simulated time
+that test took. If you run both simulators, extract those values and diff them, you'll find no difference at all. These are the six values for
 `test_example`:
 
 ```
-sim_time_ns="13680.0"
-sim_time_ns="11220.0"
-sim_time_ns="33370.0"
-sim_time_ns="99580.0"
-sim_time_ns="33820.0"
-sim_time_ns="320340.0"
+name="sim_time_duration" value="13680.0"
+name="sim_time_duration" value="11220.0"
+name="sim_time_duration" value="33370.0"
+name="sim_time_duration" value="99580.0"
+name="sim_time_duration" value="33820.0"
+name="sim_time_duration" value="320340.0"
 ```
 
 You should do the same with your own testbench. If a simulated-time number differs, stop and find
@@ -228,7 +228,7 @@ and so one of the two passing results isn't telling you the truth about the desi
 
 1. You will run a 10 µs test fifty times this afternoon in one container. Which simulator, and
    why?
-2. A test passes on both simulators but its `sim_time_ns` differs between them. What does that
+2. A test passes on both simulators but its `sim_time_duration` differs between them. What does that
    suggest?
 3. Why can Verilator never show you an `X` on a pin?
 
